@@ -1,0 +1,56 @@
+/* frontend/src/app/globals.css */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --font-body: 'Inter', system-ui, sans-serif;
+    --font-display: 'Playfair Display', Georgia, serif;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        @apply bg-[#f7f6f2] text-[#28251d] dark:bg-[#171614] dark:text-[#cdccca];
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+}
+
+@layer components {
+    .btn-primary {
+        @apply px-4 py-2 rounded-md text-sm font-medium text-white bg-[#01696f] hover:bg-[#0c4e54] active:bg-[#0f3638] transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01696f] focus-visible:ring-offset-2;
+    }
+
+    .btn-secondary {
+        @apply px-4 py-2 rounded-md text-sm font-medium text-[#01696f] border border-[#01696f] hover:bg-[#cedcd8] transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+    }
+
+    .card {
+        @apply bg-white dark:bg-[#1c1b19] rounded-lg border border-black/[0.08] dark:border-white/[0.08] shadow-sm hover:shadow-md transition-shadow duration-150;
+    }
+
+    .input-field {
+        @apply w-full px-3 py-2 rounded-md text-sm bg-white dark:bg-[#1c1b19] border border-black/[0.12] dark:border-white/[0.12] focus:outline-none focus:ring-2 focus:ring-[#01696f] focus:border-transparent placeholder:text-[#bab9b4];
+    }
+
+    .badge {
+        @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium;
+    }
+
+    .badge-primary {
+        @apply badge bg-[#cedcd8] text-[#0f3638] dark:bg-[#313b3b] dark:text-[#4f98a3];
+    }
+
+    .skeleton {
+        @apply animate-pulse rounded bg-[#e6e4df] dark:bg-[#2d2c2a];
+    }
+}
